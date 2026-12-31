@@ -150,7 +150,7 @@ const wallpaper = await fetch(BASE + '/images/wallpaper-3.jpg')
 check('bundled wallpapers are served', wallpaper.status === 200, `status ${wallpaper.status}`)
 check('page ships the church favicon set', html.includes('/icon/favicon.svg'))
 check('page titles the 2027 covenant', /Covenant Scripture 2027/.test(html))
-check('page loads the gold/serif font pairing', html.includes('fonts.googleapis.com') && html.includes('Playfair+Display'))
+check('page loads the Inter/Playfair font pairing', html.includes('fonts.googleapis.com') && html.includes('Playfair+Display'))
 
 console.log(`\n${failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED'}`)
 process.exit(failures === 0 ? 0 : 1)

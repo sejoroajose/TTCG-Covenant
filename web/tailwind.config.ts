@@ -49,18 +49,20 @@ const config: Config = {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        // Church palette, sampled from the live site (gold/amber on charcoal).
-        gold: {
-          50: '#FDF8EC',
-          100: '#F8EBCB',
-          200: '#F1D89B',
-          300: '#E9CB78',
-          400: '#DFB952',
-          500: '#D4AF37',
-          600: '#A5722D',
-          700: '#8B5E24',
-          800: '#6B4718',
-          900: '#4A300F',
+        // Accent: mint green. Everything else stays black/white/gray, and the
+        // same values live in BRAND in components/covenant-flow.tsx for the
+        // canvas, so the interface and the share image never drift.
+        mint: {
+          50: '#F0FBF6',
+          100: '#D6F5E6',
+          200: '#AEEBCF',
+          300: '#7FDEB4',
+          400: '#4FCB98',
+          500: '#2FB37E',
+          600: '#229468',
+          700: '#1B7654',
+          800: '#155C42',
+          900: '#0F4432',
         },
       },
       borderRadius: {
