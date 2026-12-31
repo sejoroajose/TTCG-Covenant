@@ -34,7 +34,7 @@ const DotLottieReact = dynamic(
   { ssr: false }
 )
 
-const YEAR = "2026"
+const YEAR = "2027"
 const CHURCH = "The Transfiguration City Of God Church"
 const LOGO_SRC = "/images/logo.png"
 
@@ -138,6 +138,7 @@ function composeCovenantImage(options: {
   ctx.fillStyle = rule
   ctx.fillRect(0, 0, size, 8)
 
+  const seriesFont = "600 26px Inter, Helvetica, Arial, sans-serif"
   const scriptureFont = '400 46px "Playfair Display", Georgia, serif'
   const referenceFont = "600 40px Inter, Helvetica, Arial, sans-serif"
   const nameFont = "500 30px Inter, Helvetica, Arial, sans-serif"
@@ -148,25 +149,45 @@ function composeCovenantImage(options: {
     ? "I am " + name + ", this is my covenant scripture for " + YEAR
     : ""
 
+  const seriesLineHeight = 36
+  const seriesGap = 30
   const lineHeight = 66
   const referenceGap = 26
   const referenceHeight = 42
   const nameGap = 18
   const nameHeight = nameLine ? 32 : 0
 
+  // The stream of the year's teaching calendar this anchor belongs to.
+  ctx.font = seriesFont
+  const seriesLines = wrapText(ctx, options.covenant.series.toUpperCase(), size * 0.82).slice(0, 2)
+  const seriesBlock =
+    seriesLines.length > 0 ? seriesLines.length * seriesLineHeight + seriesGap : 0
+
   ctx.font = scriptureFont
   const lines = wrapText(ctx, scripture, size * 0.78)
 
   const totalHeight =
+    seriesBlock +
     lines.length * lineHeight +
     referenceGap +
     referenceHeight +
     (nameLine ? nameGap + nameHeight : 0)
 
-  let cursor = Math.max(size * 0.14, (size - totalHeight) / 2)
+  let cursor = Math.max(size * 0.12, (size - totalHeight) / 2)
 
   ctx.textAlign = "center"
   ctx.textBaseline = "middle"
+
+  if (seriesLines.length > 0) {
+    ctx.font = seriesFont
+    ctx.fillStyle = "rgba(233, 203, 120, 0.95)"
+    for (const line of seriesLines) {
+      ctx.fillText(line, size / 2, cursor + seriesLineHeight / 2)
+      cursor += seriesLineHeight
+    }
+    cursor += seriesGap
+  }
+
   ctx.font = scriptureFont
   ctx.fillStyle = "#FFFFFF"
   ctx.shadowColor = "rgba(0, 0, 0, 0.55)"
@@ -667,6 +688,9 @@ export default function CovenantFlow() {
                     <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-yellow-400/10 blur-3xl" />
                     <div className="absolute -bottom-20 -left-20 h-40 w-40 rounded-full bg-amber-500/10 blur-3xl" />
 
+                    <p className="relative z-10 mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-yellow-400/90">
+                      {covenant.series}
+                    </p>
                     <p className="relative z-10 mb-8 text-center font-serif text-2xl leading-relaxed text-white sm:text-3xl">
                       &ldquo;{covenant.scripture}&rdquo;
                     </p>

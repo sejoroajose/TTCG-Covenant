@@ -8,9 +8,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim() || 'https://ttcg-coven
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Covenant Scripture 2026 | The Transfiguration City Of God Church',
+  title: 'Covenant Scripture 2027 | The Transfiguration City Of God Church',
   description:
-    'Receive your personal covenant scripture for 2026, personalise it and download a shareable image. The Transfiguration City Of God Church.',
+    'Receive the covenant scripture to carry through 2027, personalise it and download a shareable image. The Transfiguration City Of God Church.',
   applicationName: 'TTCG Covenant',
   manifest: '/icon/site.webmanifest',
   icons: {
@@ -22,8 +22,8 @@ export const metadata: Metadata = {
     apple: [{ url: '/icon/apple-touch-icon.png', sizes: '180x180' }],
   },
   openGraph: {
-    title: 'Covenant Scripture 2026 | TTCG',
-    description: 'Choose your personal covenant scripture for 2026.',
+    title: 'Covenant Scripture 2027 | TTCG',
+    description: 'Choose your personal covenant scripture for 2027.',
     images: [LOGO],
     type: 'website',
   },

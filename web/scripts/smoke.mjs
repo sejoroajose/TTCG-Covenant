@@ -57,7 +57,13 @@ const sidFrom = (setCookie) => {
 // 1. pool + seeding
 const list = await call('/api/covenants')
 check('GET /api/covenants -> 200', list.status === 200, `status ${list.status}`)
-check('pool seeded with 46 scriptures', list.json?.covenants?.length === 46, String(list.json?.covenants?.length))
+check('pool seeded with 50 scriptures', list.json?.covenants?.length === 50, String(list.json?.covenants?.length))
+check('every anchor is KJV and tagged with its series', list.json.covenants.every((c) => c.series && c.reference.includes('(KJV)')),
+  String(list.json.covenants.filter((c) => !(c.series && c.reference.includes('(KJV)'))).length) + ' untagged')
+check('the pool covers the year\'s ten teaching streams', new Set(list.json.covenants.map((c) => c.series)).size === 10,
+  String(new Set(list.json.covenants.map((c) => c.series)).size))
+check('the pool has no duplicate scriptures', new Set(list.json.covenants.map((c) => c.scripture)).size === 50,
+  String(new Set(list.json.covenants.map((c) => c.scripture)).size))
 check('no claim for a fresh visitor', list.json?.mine === null)
 if (list.json?.stats?.people !== 0) {
   console.log(
@@ -143,7 +149,7 @@ check('bundled book animation is served', lottie.status === 200, `status ${lotti
 const wallpaper = await fetch(BASE + '/images/wallpaper-3.jpg')
 check('bundled wallpapers are served', wallpaper.status === 200, `status ${wallpaper.status}`)
 check('page ships the church favicon set', html.includes('/icon/favicon.svg'))
-check('page titles the 2026 covenant', /Covenant Scripture 2026/.test(html))
+check('page titles the 2027 covenant', /Covenant Scripture 2027/.test(html))
 check('page loads the gold/serif font pairing', html.includes('fonts.googleapis.com') && html.includes('Playfair+Display'))
 
 console.log(`\n${failures === 0 ? 'ALL CHECKS PASSED' : failures + ' CHECK(S) FAILED'}`)

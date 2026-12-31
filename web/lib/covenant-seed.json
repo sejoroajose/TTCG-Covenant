@@ -1,278 +1,302 @@
 [
   {
     "id": 1,
-    "scripture": "Call to Me, and I will answer you, and show you great and mighty things, which you do not know.",
-    "reference": "Jeremiah 33:3 (NKJV)",
-    "category": "Promise"
+    "series": "The Gospel of the Kingdom",
+    "scripture": "Of the increase of his government and peace there shall be no end, upon the throne of David, and upon his kingdom, to order it, and to establish it with judgment and with justice from henceforth even for ever. The zeal of the LORD of hosts will perform this.",
+    "reference": "Isaiah 9:7 (KJV)"
   },
   {
     "id": 2,
-    "scripture": "Clothe yourselves with the full armor of God so that you may be able to stand against the schemes of the devil.",
-    "reference": "Ephesians 6:11 (NET)",
-    "category": "Promise"
+    "series": "The Gospel of the Kingdom",
+    "scripture": "Fear not, little flock; for it is your Father’s good pleasure to give you the kingdom.",
+    "reference": "Luke 12:32 (KJV)"
   },
   {
     "id": 3,
-    "scripture": "For You, Lord, will bless the righteous; with favour will you compass him as with a shield.",
-    "reference": "Psalm 5:12",
-    "category": "Promise"
+    "series": "The Gospel of the Kingdom",
+    "scripture": "And the kingdom and dominion, and the greatness of the kingdom under the whole heaven, shall be given to the people of the saints of the most High, whose kingdom is an everlasting kingdom, and all dominions shall serve and obey him.",
+    "reference": "Daniel 7:27 (KJV)"
   },
   {
     "id": 4,
-    "scripture": "I have set the Lord always before me: because He is at my right hand, I shall not be moved. Therefore my heart is glad, and my tongue rejoices: my body also shall dwell secure.",
-    "reference": "Psalm 16:8-9",
-    "category": "Promise"
+    "series": "The Gospel of the Kingdom",
+    "scripture": "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you.",
+    "reference": "Matthew 6:33 (KJV)"
   },
   {
     "id": 5,
-    "scripture": "The eternal God is your refuge, and underneath are the everlasting arms: and He shall thrust out the enemy from before you; and shall say, “Destroy them.”",
-    "reference": "Deuteronomy 33:27",
-    "category": "Promise"
+    "series": "The Gospel of the Kingdom",
+    "scripture": "For I know the thoughts that I think toward you, saith the LORD, thoughts of peace, and not of evil, to give you an expected end.",
+    "reference": "Jeremiah 29:11 (KJV)"
   },
   {
     "id": 6,
-    "scripture": "I have raised him up in righteousness, and I will direct all his ways; he shall build My city and let My exiles go free, not for price nor reward,” says the Lord of Hosts.",
-    "reference": "Isaiah 45:13",
-    "category": "Promise"
+    "series": "The Original Mandate",
+    "scripture": "And God blessed them, and God said unto them, Be fruitful, and multiply, and replenish the earth, and subdue it: and have dominion over the fish of the sea, and over the fowl of the air, and over every living thing that moveth upon the earth.",
+    "reference": "Genesis 1:28 (KJV)"
   },
   {
     "id": 7,
-    "scripture": "Thus says the Lord, your Redeemer, the Holy One of Israel: I am the Lord your God, Who teaches you to profit, Who leads you by the way you should go.",
-    "reference": "Isaiah 48:17",
-    "category": "Promise"
+    "series": "The Original Mandate",
+    "scripture": "And the LORD shall make thee the head, and not the tail; and thou shalt be above only, and thou shalt not be beneath; if that thou hearken unto the commandments of the LORD thy God, which I command thee this day, to observe and to do them:",
+    "reference": "Deuteronomy 28:13 (KJV)"
   },
   {
     "id": 8,
-    "scripture": "But the Lord is faithful, who shall stablish you, and keep you from evil.",
-    "reference": "2 Thessalonians 3:3",
-    "category": "Promise"
+    "series": "The Original Mandate",
+    "scripture": "Thou madest him to have dominion over the works of thy hands; thou hast put all things under his feet:",
+    "reference": "Psalm 8:6 (KJV)"
   },
   {
     "id": 9,
-    "scripture": "Being confident of this very thing, that He which has begun a good work in you will perform it until the day of Jesus Christ.",
-    "reference": "Philippians 1:6",
-    "category": "Promise"
+    "series": "The Original Mandate",
+    "scripture": "Every place that the sole of your foot shall tread upon, that have I given unto you, as I said unto Moses.",
+    "reference": "Joshua 1:3 (KJV)"
   },
   {
     "id": 10,
-    "scripture": "And I give unto them eternal life; and they shall never perish, neither shall any man pluck them out of My hand. My Father, which gave them to Me, is greater than all; and no man is able to pluck them out of My Father’s hand.",
-    "reference": "John 10:28-29",
-    "category": "Promise"
+    "series": "The Original Mandate",
+    "scripture": "Thou shalt also decree a thing, and it shall be established unto thee: and the light shall shine upon thy ways.",
+    "reference": "Job 22:28 (KJV)"
   },
   {
     "id": 11,
-    "scripture": "Are not two sparrows sold for a farthing? One of them shall not fall on the ground apart from your Father’s will. But the very hairs of your head are numbered. Fear you not therefore, you are of more value than many sparrows.",
-    "reference": "Matthew 10:29-31",
-    "category": "Promise"
+    "series": "Seizing",
+    "scripture": "But thanks be to God, which giveth us the victory through our Lord Jesus Christ.",
+    "reference": "1 Corinthians 15:57 (KJV)"
   },
   {
     "id": 12,
-    "scripture": "No weapon that is formed against you shall prosper; and every tongue that shall rise against you in judgment you shall condemn. This is the heritage of the servants of the Lord, and their righteousness is of Me,” says the Lord.",
-    "reference": "Isaiah 54:17",
-    "category": "Promise"
+    "series": "Seizing",
+    "scripture": "A little one shall become a thousand, and a small one a strong nation: I the LORD will hasten it in his time.",
+    "reference": "Isaiah 60:22 (KJV)"
   },
   {
     "id": 13,
-    "scripture": "But now says the Lord that created you, O Jacob, and He that formed you O Israel. Fear not: for I have redeemed you, I have called you by your name; you are Mine. When you pass through the waters, I will be with you; and through the rivers, they shall not overflow you: when you walk through the fire, you shall not be burned: neither shall the flame kindle upon you. For I am the Lord your God, the Holy One of Israel, your Saviour: I gave Egypt for your ransom, Ethiopia and Seba for you.",
-    "reference": "Isaiah 43:1-3",
-    "category": "Promise"
+    "series": "Seizing",
+    "scripture": "Who art thou, O great mountain? before Zerubbabel thou shalt become a plain: and he shall bring forth the headstone thereof with shoutings, crying, Grace, grace unto it.",
+    "reference": "Zechariah 4:7 (KJV)"
   },
   {
     "id": 14,
-    "scripture": "I have come into the world as light, so that no one who believes in me should stay in darkness.",
-    "reference": "John 12:46",
-    "category": "Promise"
+    "series": "Seizing",
+    "scripture": "Behold, I will do a new thing; now it shall spring forth; shall ye not know it? I will even make a way in the wilderness, and rivers in the desert.",
+    "reference": "Isaiah 43:19 (KJV)"
   },
   {
     "id": 15,
-    "scripture": "Yet to all who received him, to those who believed in his name, he gave the right to become children of God.",
-    "reference": "John 1:12",
-    "category": "Promise"
+    "series": "Seizing",
+    "scripture": "And let us not be weary in well doing: for in due season we shall reap, if we faint not.",
+    "reference": "Galatians 6:9 (KJV)"
   },
   {
     "id": 16,
-    "scripture": "Know therefore that the Lord your God is God; he is the faithful God, keeping his covenant of love to a thousand generations of those who love him and keep his commands.",
-    "reference": "Deuteronomy 7:9",
-    "category": "Promise"
+    "series": "Beholding",
+    "scripture": "But we all, with open face beholding as in a glass the glory of the Lord, are changed into the same image from glory to glory, even as by the Spirit of the Lord.",
+    "reference": "2 Corinthians 3:18 (KJV)"
   },
   {
     "id": 17,
-    "scripture": "Though the mountains be shaken and the hills be moved, yet my unfailing love for you will not be shaken nor my covenant of peace be removed.",
-    "reference": "Isaiah 54:10",
-    "category": "Promise"
+    "series": "Beholding",
+    "scripture": "Thine eyes shall see the king in his beauty: they shall behold the land that is very far off.",
+    "reference": "Isaiah 33:17 (KJV)"
   },
   {
     "id": 18,
-    "scripture": "I will instruct you and teach you in the way you should go; I will counsel you and watch over you.",
-    "reference": "Psalm 32:8",
-    "category": "Promise"
+    "series": "Beholding",
+    "scripture": "The eyes of your understanding being enlightened; that ye may know what is the hope of his calling, and what the riches of the glory of his inheritance in the saints,",
+    "reference": "Ephesians 1:18 (KJV)"
   },
   {
     "id": 19,
-    "scripture": "I will lead the blind by ways they have not known, along unfamiliar paths I will guide them, I will turn the darkness into light before them and make the rough places smooth. These are the things I will do; I will not forsake them.",
-    "reference": "Isaiah 42:16",
-    "category": "Promise"
+    "series": "Beholding",
+    "scripture": "For with thee is the fountain of life: in thy light shall we see light.",
+    "reference": "Psalm 36:9 (KJV)"
   },
   {
     "id": 20,
-    "scripture": "but I will see you again and you will rejoice, and no one will take away your joy.",
-    "reference": "John 16:22",
-    "category": "Promise"
+    "series": "Beholding",
+    "scripture": "Blessed are the pure in heart: for they shall see God.",
+    "reference": "Matthew 5:8 (KJV)"
   },
   {
     "id": 21,
-    "scripture": "For through me your days will be many, and years will be added to your life.",
-    "reference": "Proverbs 9:11",
-    "category": "Promise"
+    "series": "Mountains",
+    "scripture": "Behold, I will make thee a new sharp threshing instrument having teeth: thou shalt thresh the mountains, and beat them small, and shalt make the hills as chaff.",
+    "reference": "Isaiah 41:15 (KJV)"
   },
   {
     "id": 22,
-    "scripture": "Even to your old age and gray hairs I am he, I am he who will sustain you. I have made you and I will carry you; I will sustain you and I will rescue you.",
-    "reference": "Isaiah 46:4",
-    "category": "Promise"
+    "series": "Mountains",
+    "scripture": "For verily I say unto you, That whosoever shall say unto this mountain, Be thou removed, and be thou cast into the sea; and shall not doubt in his heart, but shall believe that those things which he saith shall come to pass; he shall have whatsoever he saith.",
+    "reference": "Mark 11:23 (KJV)"
   },
   {
     "id": 23,
-    "scripture": "I have loved you with an everlasting love; I have drawn you with loving-kindness.",
-    "reference": "Jeremiah 31:3",
-    "category": "Promise"
+    "series": "Mountains",
+    "scripture": "And Jesus said unto them, Because of your unbelief: for verily I say unto you, If ye have faith as a grain of mustard seed, ye shall say unto this mountain, Remove hence to yonder place; and it shall remove; and nothing shall be impossible unto you.",
+    "reference": "Matthew 17:20 (KJV)"
   },
   {
     "id": 24,
-    "scripture": "No eye has seen, no ear has heard, no mind has conceived what God has prepared for those who love him.",
-    "reference": "1 Corinthians 2:9",
-    "category": "Promise"
+    "series": "Mountains",
+    "scripture": "I will go before thee, and make the crooked places straight: I will break in pieces the gates of brass, and cut in sunder the bars of iron:",
+    "reference": "Isaiah 45:2 (KJV)"
   },
   {
     "id": 25,
-    "scripture": "the Lord longs to be gracious to you; he rises to show you compassion. For the Lord is a God of justice. Blessed are all who wait for him!",
-    "reference": "Isaiah 30:18",
-    "category": "Promise"
+    "series": "Mountains",
+    "scripture": "And I will make all my mountains a way, and my highways shall be exalted.",
+    "reference": "Isaiah 49:11 (KJV)"
   },
   {
     "id": 26,
-    "scripture": "As a father has compassion on his children, so the Lord has compassion on those who fear him.",
-    "reference": "Psalm 103:13",
-    "category": "Promise"
+    "series": "Grace",
+    "scripture": "And God is able to make all grace abound toward you; that ye, always having all sufficiency in all things, may abound to every good work:",
+    "reference": "2 Corinthians 9:8 (KJV)"
   },
   {
     "id": 27,
-    "scripture": "Peace I leave with you, my peace I give you. I do not give as the world gives. Do not let your hearts be troubled and do not be afraid.",
-    "reference": "John 14:27",
-    "category": "Promise"
+    "series": "Grace",
+    "scripture": "And of his fulness have all we received, and grace for grace.",
+    "reference": "John 1:16 (KJV)"
   },
   {
     "id": 28,
-    "scripture": "Before they call I will answer; while they are still speaking I will hear.",
-    "reference": "Isaiah 65:24",
-    "category": "Promise"
+    "series": "Grace",
+    "scripture": "For thou, LORD, wilt bless the righteous; with favour wilt thou compass him as with a shield.",
+    "reference": "Psalm 5:12 (KJV)"
   },
   {
     "id": 29,
-    "scripture": "Then you will call upon me and come and pray to me, and I will listen to you.",
-    "reference": "Jeremiah 29:12",
-    "category": "Promise"
+    "series": "Grace",
+    "scripture": "For the LORD God is a sun and shield: the LORD will give grace and glory: no good thing will he withhold from them that walk uprightly.",
+    "reference": "Psalm 84:11 (KJV)"
   },
   {
     "id": 30,
-    "scripture": "The Lord will keep you from all harm–he will watch over your life; the Lord will watch over your coming and going both now and forevermore.",
-    "reference": "Psalm 121:7-8",
-    "category": "Promise"
+    "series": "Grace",
+    "scripture": "Thou crownest the year with thy goodness; and thy paths drop fatness.",
+    "reference": "Psalm 65:11 (KJV)"
   },
   {
     "id": 31,
-    "scripture": "This is the assurance we have in approaching God; that if we ask anything according to his will, he hears us.",
-    "reference": "1 John 5:14",
-    "category": "Promise"
+    "series": "Gifts",
+    "scripture": "But the manifestation of the Spirit is given to every man to profit withal.",
+    "reference": "1 Corinthians 12:7 (KJV)"
   },
   {
     "id": 32,
-    "scripture": "When you pass through the waters, I will be with you; and when you pass through the rivers, they will not sweep over you. When you walk through the fire, you will not be burned; the flames will not set you ablaze.",
-    "reference": "Isaiah 43:1-2",
-    "category": "Promise"
+    "series": "Gifts",
+    "scripture": "As every man hath received the gift, even so minister the same one to another, as good stewards of the manifold grace of God.",
+    "reference": "1 Peter 4:10 (KJV)"
   },
   {
     "id": 33,
-    "scripture": "But whoever listens to me will live in safety and be at ease, without fear of harm.",
-    "reference": "Proverbs 1:33",
-    "category": "Promise"
+    "series": "Gifts",
+    "scripture": "Wherefore I put thee in remembrance that thou stir up the gift of God, which is in thee by the putting on of my hands.",
+    "reference": "2 Timothy 1:6 (KJV)"
   },
   {
     "id": 34,
-    "scripture": "Therefore, if anyone is in Christ, he is a new creation; the old has gone, the new has come!",
-    "reference": "2 Corinthians 5:17",
-    "category": "Promise"
+    "series": "Gifts",
+    "scripture": "Now unto him that is able to do exceeding abundantly above all that we ask or think, according to the power that worketh in us,",
+    "reference": "Ephesians 3:20 (KJV)"
   },
   {
     "id": 35,
-    "scripture": "That everyone may eat and drink, and find satisfaction in all his toil–this is the gift of God.",
-    "reference": "Ecclesiastes 3:13",
-    "category": "Promise"
+    "series": "Gifts",
+    "scripture": "Make you perfect in every good work to do his will, working in you that which is wellpleasing in his sight, through Jesus Christ; to whom be glory for ever and ever. Amen.",
+    "reference": "Hebrews 13:21 (KJV)"
   },
   {
     "id": 36,
-    "scripture": "Trust in the Lord with all your heart and lean not on your own understanding; in all your ways acknowledge him, and he will make your paths straight.",
-    "reference": "Proverbs 3:5-6",
-    "category": "Promise"
+    "series": "Kingdom Economics",
+    "scripture": "But thou shalt remember the LORD thy God: for it is he that giveth thee power to get wealth, that he may establish his covenant which he sware unto thy fathers, as it is this day.",
+    "reference": "Deuteronomy 8:18 (KJV)"
   },
   {
     "id": 37,
-    "scripture": "With me are riches and honor, enduring wealth and prosperity. My fruit is better than fine gold; what I yield surpasses choice silver.",
-    "reference": "Proverbs 8:18-19",
-    "category": "Promise"
+    "series": "Kingdom Economics",
+    "scripture": "And I will rebuke the devourer for your sakes, and he shall not destroy the fruits of your ground; neither shall your vine cast her fruit before the time in the field, saith the LORD of hosts.",
+    "reference": "Malachi 3:11 (KJV)"
   },
   {
     "id": 38,
-    "scripture": "For the Lord gives wisdom, and from his mouth come knowledge and understanding.",
-    "reference": "Proverbs 2:6",
-    "category": "Promise"
+    "series": "Kingdom Economics",
+    "scripture": "Beloved, I wish above all things that thou mayest prosper and be in health, even as thy soul prospereth.",
+    "reference": "3 John 2 (KJV)"
   },
   {
     "id": 39,
-    "scripture": "Blessed is the man who makes the Lord his trust….",
-    "reference": "Psalm 40:4",
-    "category": "Promise"
+    "series": "Kingdom Economics",
+    "scripture": "Honour the LORD with thy substance, and with the firstfruits of all thine increase: So shall thy barns be filled with plenty, and thy presses shall burst out with new wine.",
+    "reference": "Proverbs 3:9-10 (KJV)"
   },
   {
     "id": 40,
-    "scripture": "Fix these words of mine in your hearts and minds; tie them as symbols on your hands and bind them on your foreheads.",
-    "reference": "Deuteronomy 11:18",
-    "category": "Promise"
+    "series": "Kingdom Economics",
+    "scripture": "Praise ye the LORD. Blessed is the man that feareth the LORD, that delighteth greatly in his commandments. His seed shall be mighty upon earth: the generation of the upright shall be blessed. Wealth and riches shall be in his house: and his righteousness endureth for ever.",
+    "reference": "Psalm 112:1-3 (KJV)"
   },
   {
     "id": 41,
-    "scripture": "Your word is a lamp to my feet and a light for my path.",
-    "reference": "Psalm 119:105",
-    "category": "Promise"
+    "series": "You Are the Light",
+    "scripture": "Arise, shine; for thy light is come, and the glory of the LORD is risen upon thee. For, behold, the darkness shall cover the earth, and gross darkness the people: but the LORD shall arise upon thee, and his glory shall be seen upon thee. And the Gentiles shall come to thy light, and kings to the brightness of thy rising.",
+    "reference": "Isaiah 60:1-3 (KJV)"
   },
   {
     "id": 42,
-    "scripture": "Now I commit you to God and to the word of his grace, which can build you up and give you an inheritance among all those who are sanctified.",
-    "reference": "Acts 20:32",
-    "category": "Promise"
+    "series": "You Are the Light",
+    "scripture": "Ye are the light of the world. A city that is set on an hill cannot be hid.",
+    "reference": "Matthew 5:14 (KJV)"
   },
   {
     "id": 43,
-    "scripture": "God shall supply all your need according to His riches in glory by Christ Jesus.",
-    "reference": "Philippians 4:19",
-    "category": "Promise"
+    "series": "You Are the Light",
+    "scripture": "But the path of the just is as the shining light, that shineth more and more unto the perfect day.",
+    "reference": "Proverbs 4:18 (KJV)"
   },
   {
     "id": 44,
-    "scripture": "Fear not, for I have redeemed you, I have called you by your name; you are mine.",
-    "reference": "Isaiah 43:1",
-    "category": "Promise"
+    "series": "You Are the Light",
+    "scripture": "And they that be wise shall shine as the brightness of the firmament; and they that turn many to righteousness as the stars for ever and ever.",
+    "reference": "Daniel 12:3 (KJV)"
   },
   {
     "id": 45,
-    "scripture": "Believe on the Lord Jesus Christ, and you will be saved–you and your household.",
-    "reference": "Acts 16:31",
-    "category": "Promise"
+    "series": "You Are the Light",
+    "scripture": "Then shall thy light break forth as the morning, and thine health shall spring forth speedily: and thy righteousness shall go before thee; the glory of the LORD shall be thy rereward.",
+    "reference": "Isaiah 58:8 (KJV)"
   },
   {
     "id": 46,
-    "scripture": "God will redeem my soul from the power of the grave; for He shall receive me.",
-    "reference": "Psalm 49:15",
-    "category": "Promise"
+    "series": "The Glory",
+    "scripture": "For our light affliction, which is but for a moment, worketh for us a far more exceeding and eternal weight of glory;",
+    "reference": "2 Corinthians 4:17 (KJV)"
+  },
+  {
+    "id": 47,
+    "series": "The Glory",
+    "scripture": "But the God of all grace, who hath called us unto his eternal glory by Christ Jesus, after that ye have suffered a while, make you perfect, stablish, strengthen, settle you.",
+    "reference": "1 Peter 5:10 (KJV)"
+  },
+  {
+    "id": 48,
+    "series": "The Glory",
+    "scripture": "And the glory of the LORD shall be revealed, and all flesh shall see it together: for the mouth of the LORD hath spoken it.",
+    "reference": "Isaiah 40:5 (KJV)"
+  },
+  {
+    "id": 49,
+    "series": "The Glory",
+    "scripture": "The glory of this latter house shall be greater than of the former, saith the LORD of hosts: and in this place will I give peace, saith the LORD of hosts.",
+    "reference": "Haggai 2:9 (KJV)"
+  },
+  {
+    "id": 50,
+    "series": "The Glory",
+    "scripture": "When the LORD shall build up Zion, he shall appear in his glory.",
+    "reference": "Psalm 102:16 (KJV)"
   }
 ]

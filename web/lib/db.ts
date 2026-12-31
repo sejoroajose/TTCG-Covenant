@@ -1,18 +1,32 @@
 import { mkdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
-import { createClient, type Client } from '@libsql/client'
+import { createClient, type Client, type InStatement } from '@libsql/client'
 import covenantSeed from './covenant-seed.json'
+import poolVersion from './pool-version.json'
 import type { Covenant, CovenantStats } from './types'
 
 export type SeedCovenant = {
   id: number
+  series: string
   scripture: string
   reference: string
-  category: string
 }
 
-/** The 46 scriptures, copied verbatim from the original server/seed.js. */
+/**
+ * The year's covenant scriptures (lib/covenant-seed.json, King James text):
+ * positive prophetic promises a member can carry as their anchor for the year.
+ * Each is tagged with the stream of the teaching calendar it belongs to, but
+ * the pool is not a verse-per-topic map.
+ */
 const COVENANT_SEED = covenantSeed as SeedCovenant[]
+
+/**
+ * The pool revision (lib/pool-version.json - also read by scripts/db.mjs, so the
+ * app and the CLI can never disagree). Bump it whenever the pool changes: a
+ * mismatch re-syncs the whole table and clears existing selections, because a
+ * new covenant year starts fresh - see `migrate()`.
+ */
+export const POOL_VERSION = poolVersion.version
 
 /**
  * SQLite data layer.
@@ -108,7 +122,7 @@ const SCHEMA = [
      id INTEGER PRIMARY KEY,
      scripture TEXT NOT NULL,
      reference TEXT NOT NULL,
-     category TEXT NOT NULL DEFAULT 'Promise',
+     series TEXT NOT NULL DEFAULT '',
      claim_count INTEGER NOT NULL DEFAULT 0
    )`,
   `CREATE TABLE IF NOT EXISTS claims (
@@ -122,36 +136,78 @@ const SCHEMA = [
    )`,
   `CREATE INDEX IF NOT EXISTS claims_session_idx ON claims (session_id, active)`,
   `CREATE INDEX IF NOT EXISTS claims_covenant_idx ON claims (covenant_id, active)`,
+  `CREATE TABLE IF NOT EXISTS app_meta (
+     key TEXT PRIMARY KEY,
+     value TEXT NOT NULL
+   )`,
 ]
+
+type Row = Record<string, unknown>
+
+async function tableColumns(client: Client, table: string): Promise<Set<string>> {
+  const { rows } = await client.execute(`PRAGMA table_info(${table})`)
+  return new Set(rows.map((row) => String((row as Row).name)))
+}
+
+/**
+ * Brings the covenants table in line with the seed file: upsert every entry and
+ * remove rows that are no longer part of the pool. With `clearClaims` the
+ * selections and counters are reset too, which is what a new covenant year
+ * means.
+ */
+async function syncPool(
+  client: Client,
+  { clearClaims }: { clearClaims: boolean }
+): Promise<void> {
+  const ids = COVENANT_SEED.map((entry) => entry.id).join(', ')
+  const statements: InStatement[] = []
+  if (clearClaims) {
+    statements.push('DELETE FROM claims')
+  }
+  statements.push('UPDATE covenants SET claim_count = 0 WHERE claim_count <> 0')
+  for (const entry of COVENANT_SEED) {
+    statements.push({
+      sql: `INSERT INTO covenants (id, scripture, reference, series, claim_count)
+            VALUES (?, ?, ?, ?, 0)
+            ON CONFLICT(id) DO UPDATE SET
+              scripture = excluded.scripture,
+              reference = excluded.reference,
+              series = excluded.series`,
+      args: [entry.id, entry.scripture, entry.reference, entry.series],
+    })
+  }
+  statements.push(`DELETE FROM covenants WHERE id NOT IN (${ids})`)
+  await client.batch(statements, 'write')
+}
 
 async function migrate(client: Client): Promise<void> {
   for (const statement of SCHEMA) {
     await client.execute(statement)
   }
 
-  // Seed idempotently: insert the scriptures that are missing, leave existing
-  // rows (and their claim counts) untouched. This also self-heals a database
-  // that was seeded before a new scripture was added to seed-data.ts.
-  const existing = await client.execute('SELECT id FROM covenants')
-  const present = new Set(existing.rows.map((row) => Number(row.id)))
-  const missing = COVENANT_SEED.filter((entry) => !present.has(entry.id))
-  if (missing.length > 0) {
-    await client.batch(
-      missing.map((entry) => ({
-        sql: `INSERT INTO covenants (id, scripture, reference, category, claim_count)
-              VALUES (?, ?, ?, ?, 0)
-              ON CONFLICT(id) DO UPDATE SET
-                scripture = excluded.scripture,
-                reference = excluded.reference,
-                category = excluded.category`,
-        args: [entry.id, entry.scripture, entry.reference, entry.category],
-      })),
-      'write'
-    )
+  // Databases created before the 2027 pool have a `category` column instead of
+  // `series`; add it rather than dropping user data.
+  const columns = await tableColumns(client, 'covenants')
+  if (!columns.has('series')) {
+    await client.execute(`ALTER TABLE covenants ADD COLUMN series TEXT NOT NULL DEFAULT ''`)
   }
+
+  const stored = await client.execute({
+    sql: 'SELECT value FROM app_meta WHERE key = ?',
+    args: ['pool_version'],
+  })
+  const current = stored.rows.length > 0 ? String((stored.rows[0] as Row).value) : null
+  if (current === POOL_VERSION) return
+
+  await syncPool(client, { clearClaims: true })
+  await client.execute({
+    sql: `INSERT INTO app_meta (key, value) VALUES (?, ?)
+          ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    args: ['pool_version', POOL_VERSION],
+  })
 }
 
-/** Resolves once the client exists and the schema + seed data are in place. */
+/** Resolves once the client exists and the schema + pool are in place. */
 export function ready(): Promise<Client> {
   if (!globalForDb.__ttcgMigration) {
     const client = getClient()
@@ -169,14 +225,12 @@ export function resetConnection(): void {
   globalForDb.__ttcgMigration = undefined
 }
 
-type Row = Record<string, unknown>
-
 function toCovenant(row: Row): Covenant {
   return {
     id: Number(row.id),
     scripture: String(row.scripture),
     reference: String(row.reference),
-    category: String(row.category ?? 'Promise'),
+    series: String(row.series ?? ''),
     claimCount: Number(row.claim_count ?? 0),
   }
 }
@@ -184,7 +238,7 @@ function toCovenant(row: Row): Covenant {
 export async function listCovenants(): Promise<Covenant[]> {
   const client = await ready()
   const { rows } = await client.execute(
-    'SELECT id, scripture, reference, category, claim_count FROM covenants ORDER BY id'
+    'SELECT id, scripture, reference, series, claim_count FROM covenants ORDER BY id'
   )
   return rows.map((row) => toCovenant(row as Row))
 }
@@ -210,7 +264,7 @@ export type ActiveClaim = { covenant: Covenant; accepted: boolean }
 export async function getActiveClaim(sessionId: string): Promise<ActiveClaim | null> {
   const client = await ready()
   const { rows } = await client.execute({
-    sql: `SELECT c.id, c.scripture, c.reference, c.category, c.claim_count, cl.accepted
+    sql: `SELECT c.id, c.scripture, c.reference, c.series, c.claim_count, cl.accepted
           FROM claims cl
           JOIN covenants c ON c.id = cl.covenant_id
           WHERE cl.session_id = ? AND cl.active = 1
@@ -265,8 +319,8 @@ export class NoCovenantsAvailableError extends Error {
  * `mode: 'new'` releases the current claim first ("Start Again").
  *
  * Duplicates across visitors are allowed by design (the church wants everyone
- * to receive a scripture, and no one should be locked out once all 46 have
- * been handed out).
+ * to receive a scripture for the year, and no one should be locked out once the
+ * whole pool has been handed out).
  */
 export async function claimCovenant(
   sessionId: string,
@@ -321,21 +375,10 @@ export async function acceptCovenant(
   return Number(rowsAffected) > 0
 }
 
-/** Wipes every claim and re-seeds the pool (npm run db:reset). */
+/** Clears every selection and re-syncs the pool (npm run db:reset). */
 export async function resetDatabase(): Promise<void> {
   const client = await ready()
-  await client.batch(
-    [
-      'DELETE FROM claims',
-      'UPDATE covenants SET claim_count = 0',
-      `DELETE FROM covenants WHERE id NOT IN (${COVENANT_SEED.map((entry) => entry.id).join(', ')})`,
-    ],
-    'write'
-  )
-  // Re-seed anything missing after the delete above.
-  globalForDb.__ttcgMigration = undefined
-  resetConnection()
-  await ready()
+  await syncPool(client, { clearClaims: true })
 }
 
 export { COVENANT_SEED }

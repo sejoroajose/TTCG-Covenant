@@ -3,8 +3,10 @@
 export type Covenant = {
   id: number
   scripture: string
+  /** e.g. "Mark 1:14-15 (KJV)" */
   reference: string
-  category: string
+  /** The 2027 teaching stream this anchor sits in, e.g. "Kingdom Economics". */
+  series: string
   /** How many visitors currently hold this scripture. */
   claimCount: number
 }
