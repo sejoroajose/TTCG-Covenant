@@ -5,17 +5,12 @@ import dynamic from "next/dynamic"
 import {
   BookOpen,
   Check,
-  ChevronRight,
   Download,
-  Heart,
-  Image as ImageIcon,
   Loader2,
   RefreshCw,
   Share2,
-  Sparkles,
 } from "lucide-react"
 
-import { Alert, AlertDescription } from "@/components/ui/alert"
 import { cn } from "@/lib/utils"
 import type {
   ClaimResponse,
@@ -25,9 +20,9 @@ import type {
 } from "@/lib/types"
 
 /**
- * The book animation is bundled with the repo (public/animations/bible.lottie),
- * so the reveal does not depend on an external CDN and cannot be broken by
- * network policy. The static book icons sit behind it as a fallback.
+ * The book animation ships with the repo (public/animations/bible.lottie), so
+ * the reveal depends on nothing external. It is the only artwork in the
+ * interface - a static mark appears only if the file fails to load.
  */
 const DotLottieReact = dynamic(
   () => import("@lottiefiles/dotlottie-react").then((mod) => mod.DotLottieReact),
@@ -57,7 +52,7 @@ const BACKGROUNDS = [
  * the composed share image can never drift apart.
  */
 const BRAND = {
-  accent: "#2FB37E", // mint-500
+  accent: "#2FB37E", // mint-700
   accentBright: "#4FCB98", // mint-400
   accentSoft: "#7FDEB4", // mint-300
   accentPale: "#D6F5E6", // mint-100
@@ -170,7 +165,11 @@ function composeCovenantImage(options: {
 
   // The stream of the year's teaching calendar this anchor belongs to.
   ctx.font = seriesFont
-  const seriesLines = wrapText(ctx, options.covenant.series.toUpperCase(), size * 0.82).slice(0, 2)
+  const seriesLines = wrapText(
+    ctx,
+    options.covenant.series.toUpperCase(),
+    size * 0.82
+  ).slice(0, 2)
   const seriesBlock =
     seriesLines.length > 0 ? seriesLines.length * seriesLineHeight + seriesGap : 0
 
@@ -282,7 +281,16 @@ export default function CovenantFlow() {
   const [composing, setComposing] = useState(false)
   const [notice, setNotice] = useState<Notice | null>(null)
   const [fatal, setFatal] = useState<string | null>(null)
+  const [lottieBroken, setLottieBroken] = useState(false)
   const revealedRef = useRef<HTMLDivElement | null>(null)
+
+  /** Only used to swap in a static mark if the animation cannot load. */
+  const handleLottieRef = useCallback((instance: unknown) => {
+    const animation = instance as {
+      addEventListener?: (type: string, listener: () => void) => void
+    } | null
+    animation?.addEventListener?.("loadError", () => setLottieBroken(true))
+  }, [])
 
   const refreshStats = useCallback(async () => {
     try {
@@ -343,7 +351,7 @@ export default function CovenantFlow() {
           throw new Error(payload?.error || "We could not assign a covenant scripture.")
         }
 
-        // Let the shuffle animation finish before the verse appears.
+        // Let the book settle before the verse appears.
         await new Promise((resolve) => setTimeout(resolve, mode === "new" ? 900 : 700))
 
         setCovenant(payload.covenant)
@@ -483,7 +491,7 @@ export default function CovenantFlow() {
       if (error instanceof DOMException && error.name === "AbortError") return
       setNotice({
         tone: "error",
-        text: "Sharing is not available here. Use Download Image instead.",
+        text: "Sharing is not available here. Use Download image instead.",
       })
     }
   }, [imageUrl, covenant])
@@ -492,150 +500,115 @@ export default function CovenantFlow() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-white via-white to-mint-50">
-        <div className="text-center">
-          <div className="relative mx-auto mb-6 h-24 w-24">
-            <div className="absolute inset-0 rounded-full border-4 border-gray-200" />
-            <div className="absolute inset-0 animate-spin rounded-full border-4 border-mint-500 border-t-transparent" />
-            <BookOpen className="absolute inset-0 m-auto h-10 w-10 text-mint-700" />
-          </div>
-          <p className="mb-2 text-xl font-semibold text-gray-900">
-            Loading Divine Covenants...
-          </p>
-          <p className="text-sm text-gray-600">Preparing your sacred scriptures</p>
+      <div className="flex min-h-screen flex-col items-center justify-center gap-6 bg-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={LOGO_SRC}
+          alt=""
+          aria-hidden="true"
+          className="h-12 w-12 rounded-xl object-cover"
+        />
+        <div className="h-px w-40 overflow-hidden bg-gray-100">
+          <div className="h-px w-1/2 animate-pulse bg-mint-500" />
         </div>
+        <p className="text-sm text-gray-400">Preparing your covenant scripture</p>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-white to-mint-50">
-      <header className="sticky top-0 z-50 border-b border-gray-200 bg-white/80 shadow-sm backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center space-x-4">
-            <div className="relative">
-              <div className="absolute inset-0 rounded-full bg-mint-400 opacity-30 blur-lg" />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={LOGO_SRC}
-                alt="The Transfiguration City Of God Church"
-                className="relative h-14 w-14 rounded-2xl object-cover"
-                width={56}
-                height={56}
-              />
-            </div>
-            <div>
-              <p className="text-2xl font-bold tracking-tight text-gray-900">TTCG</p>
-              <p className="text-xs font-medium text-gray-600">
-                Covenant Scripture {YEAR}
-              </p>
+    <div className="min-h-screen bg-white text-gray-900">
+      <header className="sticky top-0 z-40 bg-white/85 backdrop-blur">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-6">
+          <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_SRC}
+              alt=""
+              aria-hidden="true"
+              className="h-9 w-9 rounded-lg object-cover"
+            />
+            <div className="leading-tight">
+              <p className="text-sm font-semibold tracking-tight">TTCG</p>
+              <p className="text-[11px] text-gray-400">Covenant Scripture {YEAR}</p>
             </div>
           </div>
 
-          <nav aria-label="Progress" className="hidden items-center space-x-1 sm:flex">
+          <nav aria-label="Progress" className="hidden items-center sm:flex">
             {STEPS.map((item, index) => (
               <div key={item.id} className="flex items-center">
-                <div className="flex flex-col items-center">
-                  <div
-                    aria-current={step === item.id ? "step" : undefined}
-                    className={cn(
-                      "flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold transition-all duration-300",
-                      step >= item.id
-                        ? "scale-110 bg-gradient-to-br from-mint-400 to-mint-600 text-white shadow-lg"
-                        : "border-2 border-gray-200 bg-gray-100 text-gray-400"
-                    )}
-                  >
-                    {step > item.id ? <Check className="h-5 w-5" /> : item.id}
-                  </div>
-                  <span
-                    className={cn(
-                      "mt-1 text-[11px] font-semibold uppercase tracking-wide",
-                      step >= item.id ? "text-mint-700" : "text-gray-400"
-                    )}
-                  >
-                    {item.label}
-                  </span>
-                </div>
-                {index < STEPS.length - 1 && (
-                  <div
-                    className={cn(
-                      "mx-1 mb-4 h-0.5 w-8 transition-all duration-300",
-                      step > item.id ? "bg-mint-400" : "bg-gray-200"
-                    )}
-                  />
-                )}
+                {index > 0 && <span className="mx-3 h-3 w-px bg-gray-200" aria-hidden />}
+                <span
+                  aria-current={step === item.id ? "step" : undefined}
+                  className={cn(
+                    "text-[11px] font-medium uppercase tracking-[0.16em] transition-colors",
+                    step === item.id
+                      ? "text-gray-900"
+                      : step > item.id
+                        ? "text-mint-700"
+                        : "text-gray-300"
+                  )}
+                >
+                  {item.label}
+                </span>
               </div>
             ))}
           </nav>
         </div>
+        <div className="h-px w-full bg-gray-100">
+          <div
+            className="h-px bg-mint-500 transition-all duration-500"
+            style={{ width: (step / STEPS.length) * 100 + "%" }}
+          />
+        </div>
       </header>
 
-      <main className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <main className="mx-auto max-w-5xl px-6">
         {fatal && (
-          <div className="mx-auto max-w-2xl">
-            <Alert
-              variant="destructive"
-              className="border-red-200 bg-red-50 text-red-900"
+          <div className="mx-auto mt-16 max-w-md rounded-2xl border border-red-200 bg-red-50/60 p-6 text-center">
+            <p className="text-sm text-red-700">{fatal}</p>
+            <button
+              type="button"
+              onClick={() => void bootstrap()}
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-medium text-red-700 transition-colors hover:bg-red-50"
             >
-              <AlertDescription className="flex flex-col items-start gap-4 text-red-900">
-                <span>{fatal}</span>
-                <button
-                  type="button"
-                  onClick={() => void bootstrap()}
-                  className="inline-flex items-center rounded-lg bg-red-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-red-800"
-                >
-                  <RefreshCw className="mr-2 h-4 w-4" />
-                  Try again
-                </button>
-              </AlertDescription>
-            </Alert>
+              <RefreshCw className="h-3.5 w-3.5" />
+              Try again
+            </button>
           </div>
         )}
 
         {!fatal && notice && (
-          <div aria-live="polite" className="mx-auto mb-8 max-w-3xl">
-            <Alert
-              className={cn(
-                "border-2",
-                notice.tone === "error"
-                  ? "border-red-200 bg-red-50 text-red-900"
-                  : "border-mint-300 bg-mint-50 text-mint-800"
-              )}
-            >
-              <AlertDescription
-                className={cn(
-                  notice.tone === "error" ? "text-red-900" : "text-mint-800"
-                )}
-              >
-                {notice.text}
-              </AlertDescription>
-            </Alert>
-          </div>
+          <p
+            aria-live="polite"
+            className={cn(
+              "mx-auto mt-10 max-w-2xl rounded-xl border px-4 py-3 text-center text-sm",
+              notice.tone === "error"
+                ? "border-red-200 bg-red-50/60 text-red-700"
+                : "border-gray-200 bg-gray-50 text-gray-600"
+            )}
+          >
+            {notice.text}
+          </p>
         )}
 
         {!fatal && step === 1 && (
-          <div className="animate-fadeIn">
-            <div className="mb-14 text-center">
-              <div className="mb-4 inline-block">
-                <span className="inline-flex items-center rounded-full bg-gradient-to-r from-mint-400 to-mint-500 px-4 py-2 text-sm font-bold text-white shadow-md">
-                  <Sparkles className="mr-2 h-4 w-4" />
-                  Divine Selection
-                </span>
-              </div>
-              <h1 className="text-balance mb-6 text-4xl font-bold leading-tight text-gray-900 sm:text-6xl">
-                Choose a Covenant
-                <br />
-                <span className="bg-gradient-to-r from-mint-600 to-mint-700 bg-clip-text text-transparent">
-                  Scripture
-                </span>
+          <section className="animate-fadeIn pb-24 pt-14 sm:pt-20">
+            <div className="mx-auto max-w-2xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mint-700">
+                Covenant scripture {YEAR}
+              </p>
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+                Choose a covenant scripture
               </h1>
-              <p className="text-balance mx-auto max-w-2xl text-lg leading-relaxed text-gray-600 sm:text-xl">
-                Click the sacred book below to reveal your personal scripture for{" "}
-                {YEAR}
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-gray-500">
+                {covenant
+                  ? "This is the word set apart for you this year."
+                  : "Click the book to receive the prophetic word the Lord has for you this year."}
               </p>
               {stats && stats.total > 0 && (
-                <p className="mt-6 text-sm font-medium text-mint-800">
-                  {stats.total} covenant scriptures &middot;{" "}
+                <p className="mt-6 text-sm text-gray-400">
+                  {stats.total} scriptures &middot;{" "}
                   {stats.people === 0
                     ? "be the first to receive one"
                     : stats.people +
@@ -646,353 +619,280 @@ export default function CovenantFlow() {
             </div>
 
             {!covenant ? (
-              <div className="mx-auto max-w-2xl">
-                <button
-                  type="button"
-                  onClick={() => void reveal("keep")}
-                  disabled={shuffling}
-                  aria-label="Reveal my covenant scripture"
-                  className={cn(
-                    "group relative block w-full rounded-3xl text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-mint-300",
-                    shuffling && "cursor-wait"
+              <button
+                type="button"
+                onClick={() => void reveal("keep")}
+                disabled={shuffling}
+                aria-label="Reveal my covenant scripture"
+                className={cn(
+                  "group mt-12 block w-full rounded-3xl border border-gray-200 bg-white p-8 text-center transition-colors hover:border-gray-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-500 focus-visible:ring-offset-2 sm:p-12",
+                  shuffling && "cursor-wait"
+                )}
+              >
+                {/* Nothing sits behind the animation; a static mark only shows
+                    if the bundled file fails to load. */}
+                <div className="relative mx-auto aspect-square w-full max-w-sm">
+                  {lottieBroken && (
+                    <BookOpen
+                      className="absolute inset-0 m-auto h-24 w-24 text-mint-700"
+                      strokeWidth={1}
+                    />
                   )}
-                >
-                  <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-mint-400/20 to-mint-500/20 blur-3xl transition-all duration-500 group-hover:from-mint-400/30 group-hover:to-mint-500/30" />
-                  <div className="relative rounded-3xl border border-gray-200 bg-white p-10 shadow-2xl transition-all duration-300 group-hover:border-mint-400 group-hover:shadow-mint-200/50 sm:p-16">
-                    <div className="flex flex-col items-center justify-center space-y-8">
-                      <div
-                        className={cn(
-                          "relative flex h-56 w-56 items-center justify-center transition-transform duration-500 sm:h-64 sm:w-64",
-                          shuffling && "scale-110"
-                        )}
-                      >
-                        <div className="flex h-full w-full items-center justify-center rounded-3xl bg-gradient-to-br from-mint-500 to-mint-600 shadow-2xl">
-                          <BookOpen className="h-28 w-28 text-white drop-shadow-lg sm:h-32 sm:w-32" strokeWidth={1.5} />
-                        </div>
-                        <div className="absolute inset-0">
-                          <DotLottieReact
-                            src="/animations/bible.lottie"
-                            loop
-                            autoplay
-                            className="h-full w-full"
-                          />
-                        </div>
-                        {shuffling && (
-                          <div className="absolute inset-0 flex items-center justify-center rounded-3xl bg-white/70 backdrop-blur-sm">
-                            <Loader2 className="h-16 w-16 animate-spin text-mint-700" />
-                          </div>
-                        )}
-                      </div>
+                  <DotLottieReact
+                    src="/animations/bible.lottie"
+                    loop
+                    autoplay
+                    className="absolute inset-0 h-full w-full"
+                    dotLottieRefCallback={handleLottieRef}
+                  />
+                </div>
 
-                      <div className="space-y-3 text-center">
-                        <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">
-                          {shuffling ? "Revealing Your Covenant..." : "Click to Receive"}
-                        </h2>
-                        <p className="text-base text-gray-600 sm:text-lg">
-                          {shuffling
-                            ? "The Holy Spirit is moving..."
-                            : "Your divine scripture awaits"}
-                        </p>
-                        {!shuffling && (
-                          <div className="flex items-center justify-center space-x-2 pt-2 text-sm font-semibold text-mint-700">
-                            <Sparkles className="h-4 w-4" />
-                            <span>Tap the book to begin</span>
-                            <Sparkles className="h-4 w-4" />
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    {shuffling && (
-                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-3 overflow-hidden rounded-3xl">
-                        {[0, 1, 2, 3, 4, 5, 6].map((index) => (
-                          <div
-                            key={index}
-                            className="animate-shuffle h-40 w-28 rounded-xl border border-mint-300/50 bg-gradient-to-br from-mint-400/30 to-mint-500/30 shadow-xl backdrop-blur-md"
-                            style={{ animationDelay: (index * 0.12) + "s" }}
-                          />
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </button>
-              </div>
+                <span className="mt-8 flex items-center justify-center gap-2 text-sm text-gray-500">
+                  {shuffling ? (
+                    <>
+                      <Loader2 className="h-3.5 w-3.5 animate-spin text-mint-600" />
+                      Revealing your covenant…
+                    </>
+                  ) : (
+                    <span className="transition-colors group-hover:text-gray-900">
+                      Click the book to receive
+                    </span>
+                  )}
+                </span>
+              </button>
             ) : (
-              <div ref={revealedRef} className="animate-slideUp mx-auto max-w-3xl">
-                <div className="rounded-3xl border border-gray-200 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
-                  <div className="relative mb-8 overflow-hidden rounded-2xl bg-gradient-to-br from-gray-800 to-gray-900 p-8 sm:p-10">
-                    <div className="absolute left-0 top-0 h-1 w-full bg-gradient-to-r from-mint-400 via-mint-500 to-mint-400" />
-                    <div className="absolute -right-20 -top-20 h-40 w-40 rounded-full bg-mint-400/10 blur-3xl" />
-                    <div className="absolute -bottom-20 -left-20 h-40 w-40 rounded-full bg-mint-500/10 blur-3xl" />
+              <div ref={revealedRef} className="animate-fadeIn mt-16 max-w-3xl">
+                <div className="rounded-3xl bg-gray-950 p-8 sm:p-14">
+                  <p className="text-center text-[11px] font-medium uppercase tracking-[0.2em] text-mint-300">
+                    {covenant.series}
+                  </p>
+                  <p className="mt-7 text-center font-serif text-2xl leading-relaxed text-white sm:text-[28px]">
+                    &ldquo;{covenant.scripture}&rdquo;
+                  </p>
+                  <p className="mt-7 text-center text-sm font-medium text-mint-300">
+                    {covenant.reference}
+                  </p>
 
-                    <p className="relative z-10 mb-5 text-center text-[11px] font-semibold uppercase tracking-[0.22em] text-mint-400/90">
-                      {covenant.series}
-                    </p>
-                    <p className="relative z-10 mb-8 text-center font-serif text-2xl leading-relaxed text-white sm:text-3xl">
-                      &ldquo;{covenant.scripture}&rdquo;
-                    </p>
-                    <div className="relative z-10 flex items-center justify-center space-x-2">
-                      <div className="h-px w-12 bg-gradient-to-r from-transparent to-mint-400" />
-                      <p className="text-xl font-bold text-mint-400">
-                        {covenant.reference}
-                      </p>
-                      <div className="h-px w-12 bg-gradient-to-l from-transparent to-mint-400" />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div className="mt-12 flex flex-col gap-3 sm:flex-row sm:justify-center">
+                    <button
+                      type="button"
+                      onClick={() => void accept()}
+                      className="rounded-full bg-white px-7 py-3 text-sm font-semibold text-gray-950 transition-colors hover:bg-gray-100"
+                    >
+                      Accept this covenant scripture
+                    </button>
                     <button
                       type="button"
                       onClick={() => void reveal("new")}
                       disabled={shuffling}
-                      className="rounded-xl border border-gray-300 bg-gray-100 px-6 py-4 font-semibold text-gray-800 transition-all hover:border-gray-400 hover:bg-gray-200 disabled:opacity-60"
+                      className="rounded-full border border-white/15 px-7 py-3 text-sm font-medium text-gray-300 transition-colors hover:border-white/30 hover:text-white disabled:opacity-50"
                     >
-                      Start Again
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => void accept()}
-                      className="flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-mint-500 to-mint-600 px-6 py-4 font-bold text-white shadow-lg transition-all hover:from-mint-600 hover:to-mint-700 hover:shadow-xl"
-                    >
-                      <span>Accept This Covenant Scripture</span>
-                      <ChevronRight className="h-5 w-5" />
+                      Start again
                     </button>
                   </div>
                 </div>
               </div>
             )}
-          </div>
+          </section>
         )}
 
         {!fatal && step === 2 && covenant && (
-          <div className="animate-fadeIn">
-            <div className="mb-10 text-center">
-              <div className="mb-4 inline-block">
-                <span className="inline-flex items-center rounded-full bg-gradient-to-r from-mint-400 to-mint-500 px-4 py-2 text-sm font-bold text-white shadow-md">
-                  Personalise
-                </span>
-              </div>
-              <h2 className="text-balance mb-4 text-3xl font-bold text-gray-900 sm:text-5xl">
-                Customize Your Covenant Scripture
+          <section className="animate-fadeIn pb-24 pt-14 sm:pt-20">
+            <div className="mx-auto max-w-2xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mint-700">
+                Step two
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Make it yours
               </h2>
-              <p className="text-balance text-lg text-gray-600 sm:text-xl">
-                Choose a background and add your personal touch
+              <p className="mt-5 text-base leading-relaxed text-gray-500">
+                {accepted
+                  ? "Saved to this browser - come back any time to download it again."
+                  : "Pick a background and add your name, then download the image."}
               </p>
             </div>
 
-            <div className="mx-auto max-w-6xl rounded-3xl border border-gray-200 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
-              <div className="mb-10">
-                <h3 className="mb-6 flex items-center text-2xl font-bold text-gray-900">
-                  <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-mint-400 to-mint-500">
-                    <ImageIcon className="h-5 w-5 text-white" />
-                  </span>
-                  Preview
-                </h3>
-                <div className="relative overflow-hidden rounded-2xl border-2 border-gray-200 shadow-2xl">
-                  {imageUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={imageUrl}
-                      alt={
-                        "Covenant scripture preview: " +
-                        covenant.reference +
-                        (userName.trim() ? " for " + userName.trim() : "")
-                      }
-                      className="h-auto w-full"
-                    />
-                  ) : (
-                    <div className="flex aspect-square w-full items-center justify-center bg-gray-50">
-                      <div className="text-center">
-                        {composing || selectedImage !== null ? (
-                          <Loader2 className="mx-auto mb-4 h-10 w-10 animate-spin text-mint-700" />
-                        ) : (
-                          <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-mint-400 to-mint-500 shadow-lg">
-                            <ImageIcon className="h-10 w-10 text-white" />
-                          </div>
-                        )}
-                        <p className="text-lg font-medium text-gray-600">
-                          {selectedImage === null
-                            ? "Select a background image below"
-                            : "Composing your image..."}
-                        </p>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              <div className="mb-10">
-                <h3 className="mb-6 flex items-center text-xl font-bold text-gray-900 sm:text-2xl">
-                  <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-mint-400 to-mint-500">
-                    <Sparkles className="h-5 w-5 text-white" />
-                  </span>
-                  Choose Background
-                </h3>
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-                  {BACKGROUNDS.map((background, index) => (
-                    <button
-                      key={background.src}
-                      type="button"
-                      onClick={() => setSelectedImage(index)}
-                      aria-pressed={selectedImage === index}
-                      aria-label={background.name}
-                      className={cn(
-                        "relative overflow-hidden rounded-xl transition-all duration-300 hover:scale-105 focus:outline-none focus-visible:ring-4 focus-visible:ring-mint-300",
-                        selectedImage === index
-                          ? "scale-105 shadow-2xl ring-4 ring-mint-500"
-                          : "ring-2 ring-gray-200 hover:ring-mint-300"
-                      )}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={background.src}
-                        alt={background.name}
-                        className="h-28 w-full object-cover sm:h-36"
-                      />
-                      {selectedImage === index && (
-                        <span className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-mint-400/30 to-mint-500/30">
-                          <span className="rounded-full bg-white p-2 shadow-lg">
-                            <Check className="h-6 w-6 text-mint-700" />
-                          </span>
-                        </span>
-                      )}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mb-10">
-                <h3 className="mb-4 flex items-center text-xl font-bold text-gray-900 sm:text-2xl">
-                  <span className="mr-3 flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-mint-400 to-mint-500">
-                    <Heart className="h-5 w-5 text-white" />
-                  </span>
-                  Add Your Name (Optional)
-                </h3>
-                <label htmlFor="covenant-name" className="sr-only">
-                  Your name as it should appear on the image
-                </label>
-                <input
-                  id="covenant-name"
-                  type="text"
-                  inputMode="text"
-                  autoComplete="name"
-                  maxLength={60}
-                  placeholder="Enter your name..."
-                  value={userName}
-                  onChange={(event) => setUserName(event.target.value)}
-                  className="w-full rounded-xl border-2 border-gray-200 bg-white px-6 py-4 text-lg text-gray-900 placeholder-gray-400 transition-all focus:border-mint-500 focus:outline-none focus:ring-4 focus:ring-mint-300"
+            <div className="mt-12 overflow-hidden rounded-3xl border border-gray-200 bg-gray-50">
+              {imageUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={imageUrl}
+                  alt={
+                    "Covenant scripture preview: " +
+                    covenant.reference +
+                    (userName.trim() ? " for " + userName.trim() : "")
+                  }
+                  className="h-auto w-full"
                 />
-                <p className="mt-3 text-sm text-gray-500">
-                  Shown on your image as &ldquo;I am {"{your name}"}, this is my
-                  covenant scripture for {YEAR}&rdquo;.
-                </p>
-              </div>
+              ) : (
+                <div className="flex aspect-square w-full items-center justify-center">
+                  <span className="flex items-center gap-2 text-sm text-gray-400">
+                    {composing ? (
+                      <>
+                        <Loader2 className="h-3.5 w-3.5 animate-spin text-mint-600" />
+                        Composing your image…
+                      </>
+                    ) : (
+                      "Choose a background below"
+                    )}
+                  </span>
+                </div>
+              )}
+            </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => setStep(1)}
-                  className="rounded-xl border border-gray-300 bg-gray-100 px-6 py-4 font-semibold text-gray-800 transition-all hover:border-gray-400 hover:bg-gray-200"
-                >
-                  Back to Selection
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setStep(3)
-                    setNotice(null)
-                    window.scrollTo({ top: 0, behavior: "smooth" })
-                  }}
-                  disabled={!imageUrl}
-                  className="flex items-center justify-center space-x-2 rounded-xl bg-gradient-to-r from-mint-500 to-mint-600 px-6 py-4 font-bold text-white shadow-lg transition-all hover:from-mint-600 hover:to-mint-700 hover:shadow-xl disabled:from-gray-300 disabled:to-gray-400 disabled:shadow-none"
-                >
-                  <span>Continue</span>
-                  <ChevronRight className="h-5 w-5" />
-                </button>
+            <div className="mt-14">
+              <h3 className="text-[11px] font-medium uppercase tracking-[0.2em] text-gray-400">
+                Background
+              </h3>
+              <div className="mt-4 grid grid-cols-3 gap-3 sm:grid-cols-5">
+                {BACKGROUNDS.map((background, index) => (
+                  <button
+                    key={background.src}
+                    type="button"
+                    onClick={() => setSelectedImage(index)}
+                    aria-pressed={selectedImage === index}
+                    aria-label={background.name}
+                    className={cn(
+                      "relative overflow-hidden rounded-xl transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-mint-500 focus-visible:ring-offset-2",
+                      selectedImage === index
+                        ? "ring-2 ring-mint-500 ring-offset-2"
+                        : "ring-1 ring-gray-200 hover:ring-gray-400"
+                    )}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={background.src}
+                      alt={background.name}
+                      className="aspect-square w-full object-cover"
+                    />
+                    {selectedImage === index && (
+                      <span className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-mint-700">
+                        <Check className="h-3 w-3 text-white" strokeWidth={3} />
+                      </span>
+                    )}
+                  </button>
+                ))}
               </div>
             </div>
-          </div>
+
+            <div className="mt-14">
+              <label
+                htmlFor="covenant-name"
+                className="text-[11px] font-medium uppercase tracking-[0.2em] text-gray-400"
+              >
+                Your name <span className="normal-case tracking-normal">(optional)</span>
+              </label>
+              <input
+                id="covenant-name"
+                type="text"
+                inputMode="text"
+                autoComplete="name"
+                maxLength={60}
+                placeholder="Enter your name"
+                value={userName}
+                onChange={(event) => setUserName(event.target.value)}
+                className="mt-4 w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-base text-gray-900 outline-none transition-colors placeholder:text-gray-300 focus:border-mint-500 focus:ring-2 focus:ring-mint-100"
+              />
+              <p className="mt-3 text-xs text-gray-400">
+                Appears on the image as &ldquo;I am {"{your name}"}, this is my covenant
+                scripture for {YEAR}&rdquo;.
+              </p>
+            </div>
+
+            <div className="mt-14 flex flex-col-reverse gap-3 border-t border-gray-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                onClick={() => setStep(1)}
+                className="rounded-full px-6 py-3 text-sm font-medium text-gray-500 transition-colors hover:text-gray-900"
+              >
+                Back
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setStep(3)
+                  setNotice(null)
+                  window.scrollTo({ top: 0, behavior: "smooth" })
+                }}
+                disabled={!imageUrl}
+                className="rounded-full bg-mint-700 px-7 py-3 text-sm font-semibold text-white transition-colors hover:bg-mint-800 disabled:bg-gray-100 disabled:text-gray-400"
+              >
+                Continue
+              </button>
+            </div>
+          </section>
         )}
 
         {!fatal && step === 3 && covenant && imageUrl && (
-          <div className="animate-fadeIn">
-            <div className="mb-10 text-center">
-              <div className="mb-4 inline-block">
-                <span className="inline-flex items-center rounded-full bg-gradient-to-r from-mint-400 to-mint-500 px-4 py-2 text-sm font-bold text-white shadow-md">
-                  Complete
-                </span>
-              </div>
-              <h2 className="text-balance mb-4 text-3xl font-bold text-gray-900 sm:text-5xl">
-                Your Covenant Scripture Is Ready!
+          <section className="animate-fadeIn pb-24 pt-14 sm:pt-20">
+            <div className="mx-auto max-w-2xl">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-mint-700">
+                Step three
+              </p>
+              <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
+                Your covenant scripture is ready
               </h2>
-              <p className="text-balance text-lg text-gray-600 sm:text-xl">
-                Download or share your personalised covenant scripture
+              <p className="mt-5 text-base leading-relaxed text-gray-500">
+                Download it, or share it with your family and friends.
               </p>
             </div>
 
-            <div className="mx-auto max-w-5xl rounded-3xl border border-gray-200 bg-white/95 p-6 shadow-2xl backdrop-blur-xl sm:p-10">
-              <div className="mb-8 overflow-hidden rounded-2xl border-2 border-gray-200 shadow-2xl">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={imageUrl}
-                  alt={"Your covenant scripture " + covenant.reference}
-                  className="h-auto w-full"
-                />
-              </div>
+            <div className="mt-12 overflow-hidden rounded-3xl border border-gray-200">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={imageUrl}
+                alt={"Your covenant scripture " + covenant.reference}
+                className="h-auto w-full"
+              />
+            </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={handleDownload}
-                  className="group flex items-center justify-center space-x-3 rounded-xl bg-gray-800 px-6 py-4 font-bold text-white shadow-lg transition-all hover:bg-gray-900 hover:shadow-xl sm:py-5"
-                >
-                  <Download className="h-5 w-5 group-hover:animate-bounce sm:h-6 sm:w-6" />
-                  <span className="text-base sm:text-lg">Download Image</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void handleShare()}
-                  className="group flex items-center justify-center space-x-3 rounded-xl bg-gray-700 px-6 py-4 font-bold text-white shadow-lg transition-all hover:bg-gray-800 hover:shadow-xl sm:py-5"
-                >
-                  <Share2 className="h-5 w-5 transition-transform group-hover:rotate-12 sm:h-6 sm:w-6" />
-                  <span className="text-base sm:text-lg">Share</span>
-                </button>
-              </div>
-
+            <div className="mt-8 grid gap-3 sm:grid-cols-2">
               <button
                 type="button"
-                onClick={() => void chooseAnother()}
-                className="mt-6 w-full rounded-xl bg-gray-200 px-6 py-4 font-semibold text-gray-800 transition-all hover:bg-gray-300"
+                onClick={handleDownload}
+                className="flex items-center justify-center gap-2 rounded-full bg-mint-700 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-mint-800"
               >
-                Choose Another Covenant Scripture
+                <Download className="h-4 w-4" />
+                Download image
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleShare()}
+                className="flex items-center justify-center gap-2 rounded-full border border-gray-200 px-6 py-3.5 text-sm font-medium text-gray-700 transition-colors hover:border-gray-400 hover:text-gray-900"
+              >
+                <Share2 className="h-4 w-4" />
+                Share
               </button>
             </div>
-          </div>
-        )}
 
-        {!fatal && accepted && step === 2 && (
-          <p className="mx-auto mt-8 max-w-3xl text-center text-sm text-gray-500">
-            Your scripture is saved to this browser. Come back any time to download
-            the image again.
-          </p>
+            <button
+              type="button"
+              onClick={() => void chooseAnother()}
+              className="mt-8 text-sm text-gray-400 underline-offset-4 transition-colors hover:text-gray-600 hover:underline"
+            >
+              Choose another covenant scripture
+            </button>
+          </section>
         )}
       </main>
 
-      <footer className="mt-20 border-t-4 border-mint-500 bg-gray-900 py-12 text-white">
-        <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
-          {/* The church name is spelled out below, so the mark is decorative. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={LOGO_SRC}
-            alt=""
-            aria-hidden="true"
-            className="mx-auto mb-8 h-24 w-24 rounded-3xl object-cover ring-1 ring-white/15 sm:h-28 sm:w-28"
-            width={112}
-            height={112}
-          />
-          <h3 className="mb-3 text-xl font-bold sm:text-2xl">{CHURCH}</h3>
-          <p className="mb-5 text-gray-400">Raising Generals for God.</p>
-          <p className="text-sm text-gray-500">
+      <footer className="border-t border-gray-100">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 px-6 py-12 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-4">
+            {/* The church name follows in text, so the mark is decorative. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={LOGO_SRC}
+              alt=""
+              aria-hidden="true"
+              className="h-11 w-11 shrink-0 rounded-xl object-cover"
+            />
+            <div>
+              <p className="text-sm font-medium">{CHURCH}</p>
+              <p className="text-xs text-gray-400">Raising Generals for God.</p>
+            </div>
+          </div>
+          <p className="text-xs text-gray-400">
             &copy; {YEAR} TTCG. All rights reserved.
           </p>
         </div>

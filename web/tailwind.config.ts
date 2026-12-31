@@ -75,20 +75,9 @@ const config: Config = {
           from: { opacity: '0', transform: 'translateY(20px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
-        slideUp: {
-          from: { opacity: '0', transform: 'translateY(40px) scale(0.98)' },
-          to: { opacity: '1', transform: 'translateY(0) scale(1)' },
-        },
-        shuffle: {
-          '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
-          '25%': { transform: 'translateY(-30px) rotate(-10deg)' },
-          '75%': { transform: 'translateY(-30px) rotate(10deg)' },
-        },
       },
       animation: {
-        fadeIn: 'fadeIn 0.5s ease-out both',
-        slideUp: 'slideUp 0.45s ease-out both',
-        shuffle: 'shuffle 0.8s ease-in-out infinite',
+        fadeIn: 'fadeIn 0.4s ease-out both',
       },
     },
   },
