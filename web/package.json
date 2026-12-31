@@ -1,0 +1,41 @@
+{
+  "name": "ttcg-covenant-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "TTCG Covenant Scripture 2026 - Next.js app with SQLite (libSQL)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "db:seed": "node scripts/db.mjs seed",
+    "db:info": "node scripts/db.mjs info",
+    "db:reset": "node scripts/db.mjs reset",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@lottiefiles/dotlottie-react": "^0.22.6",
+    "@radix-ui/react-slot": "^1.2.3",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.98.0",
+    "next": "^15.5.0",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "tailwind-merge": "^3.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  }
+}
